@@ -1,5 +1,5 @@
 import { copybook } from "./copy";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   ChevronRight,
@@ -141,6 +141,16 @@ function Booking({ v }: { v: Vehicle }) {
   const [copied, copy] = useState(0);
   const review = useRef<HTMLDialogElement>(null),
     area = useRef<HTMLTextAreaElement>(null);
+  const estimate = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    if (!estimate.current || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setInView(entry.isIntersecting);
+    });
+    observer.observe(estimate.current);
+    return () => observer.disconnect();
+  }, []);
   const q = quote(v, start, end, opt);
   const valid = q.days > 0 && end <= "2099-12-31";
   const selected =
@@ -149,9 +159,19 @@ function Booking({ v }: { v: Vehicle }) {
       .map((e) => pick(e.name))
       .join(" + ") || t(...copybook.none);
   const msg = [
-    t(...copybook.helloIdLikeToInquireAbout) + " " + name(v) + " " + v.year,
+    t(...copybook.helloIdLikeToInquireAbout) +
+      " " +
+      name(v) +
+      " " +
+      v.year +
+      t("؟", "?"),
     t(...copybook.pickupAndReturn) + " — " + pick(places[trip.place]),
-    start + " → " + end + " · " + period(q.days),
+    t("من ", "From ") +
+      start +
+      t(" إلى ", " to ") +
+      end +
+      " · " +
+      period(q.days),
     money(q.rate) +
       " × " +
       q.days +
@@ -163,7 +183,7 @@ function Booking({ v }: { v: Vehicle }) {
     t(...copybook.demoInquiryOnlyNoReservationMade),
   ].join("\n");
   return (
-    <aside id="booking">
+    <aside id="booking" ref={estimate}>
       <h2>{t(...copybook.yourEstimate)}</h2>
       <Fields />
       {!valid && (
@@ -276,7 +296,7 @@ function Booking({ v }: { v: Vehicle }) {
           </a>
         )}
       </dialog>
-      {valid && (
+      {valid && !inView && (
         <a
           className="mobileSum"
           href={"#/vehicle/" + v.id + "#booking"}

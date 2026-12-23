@@ -1,0 +1,10 @@
+Porsche 911 Carrera 4S
+Original model by Karol Miklas / Lionsharp Studios
+https://sketchfab.com/3d-models/free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf
+Supplied GLB from PlayCanvas Web Components
+https://github.com/playcanvas/web-components/blob/main/examples/assets/models/porsche-911-carrera-4s.glb
+License CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+
+VELORENT removed the ground artwork and plate graphics, simplified and recompressed the mesh, adjusted materials and lit the model in a generated studio.
+The modified 911.glb, rendered stills and showroom imagery including the share preview are offered under the same CC BY-SA 4.0 terms. Neither the model creators nor Porsche endorse this demonstration. All marks remain the property of their owners.

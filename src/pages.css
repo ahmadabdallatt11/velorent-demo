@@ -98,7 +98,7 @@ article h3 {
 }
 .stage img {
   object-fit: cover;
-  animation: shot 0.45s;
+  animation: enter 0.45s;
 }
 .stage button,
 .stage span {
@@ -313,17 +313,6 @@ textarea {
   color: #9a3727;
   margin: 10px auto;
 }
-@media (min-width: 1800px) {
-  .hero {
-    height: 57vw;
-  }
-  .copy {
-    right: -3%;
-  }
-  .scene {
-    width: 100%;
-  }
-}
 @media (max-width: 1150px) {
   .wrap {
     width: 92%;
@@ -351,22 +340,6 @@ textarea {
   }
   .logo {
     font-size: 17px;
-  }
-  .hero {
-    height: clamp(635px, 78svh, 76vw);
-  }
-  .scene {
-    bottom: 14%;
-  }
-  .copy {
-    width: 39%;
-  }
-  .copy h1:lang(ar) {
-    font-size: 76px;
-  }
-  .control,
-  .locale {
-    bottom: 85px;
   }
   .columns {
     gap: 3%;
@@ -415,32 +388,6 @@ textarea {
     width: 100%;
     padding: 0 5%;
   }
-  .hero {
-    height: 650px;
-  }
-  .scene {
-    bottom: 21%;
-  }
-  .hero:after {
-    background:
-      linear-gradient(270deg, #080808b3, transparent 52%),
-      linear-gradient(0deg, #101110 18%, transparent 33%);
-  }
-  .copy {
-    top: 45%;
-  }
-  .copy h1:lang(ar) {
-    font-size: 65px;
-  }
-  .copy h1 {
-    font-size: 5.2vw;
-  }
-  .copy p {
-    font-size: 15px;
-  }
-  .copy .underline {
-    margin-top: 16px;
-  }
   .quick:not(.trip) {
     grid-template-columns: 1fr 1fr 1fr;
     margin-top: -84px;
@@ -449,10 +396,6 @@ textarea {
   .quick .btn {
     grid-column: 1/-1;
     min-height: 50px;
-  }
-  .control,
-  .locale {
-    bottom: 112px;
   }
   .field > svg:last-child {
     display: none;
@@ -521,94 +464,9 @@ textarea {
   .lang {
     font-size: 13px;
   }
-  .hero {
-    height: clamp(695px, 95svh, 860px);
-  }
-  .hero:after {
-    background: linear-gradient(
-      0deg,
-      #101110 3%,
-      transparent 23%,
-      transparent 52%,
-      #151518a8 77%,
-      #101111
-    );
-  }
-  .scene {
-    width: 164%;
-    inset: auto auto 13% 0;
-    mask-image: linear-gradient(transparent, black 17%, black 87%, transparent);
-    transform-origin: 30% 70%;
-  }
-  .scene:before {
-    display: none;
-  }
-  .shot {
-    background: linear-gradient(
-      #17181b 10%,
-      #554443 49%,
-      #241f1f 78%,
-      #101110 89%
-    );
-  }
-  .copy,
-  .copy:lang(en) {
-    inset: calc(var(--bar) + 5%) 0 auto;
-    width: 100%;
-    padding: 0;
-    transform: translateY(calc(var(--scroll) * -20%));
-  }
-  .copy h1,
-  .copy h1:lang(ar) {
-    font-size: clamp(52px, 13vw, 76px);
-    line-height: 1.18;
-    margin: 10px 0 14px;
-  }
-  .copy h1:lang(en) {
-    line-height: 1.01;
-    font-size: clamp(42px, 11vw, 64px);
-  }
-  .copy .kicker {
-    font-size: 13px;
-    margin: 0;
-  }
-  .copy p {
-    font-size: 14px;
-    max-width: 300px;
-  }
-  .copy .underline {
-    font-size: 14px;
-    padding-bottom: 4px;
-    margin-top: 13px;
-  }
-  .control {
-    bottom: 66px;
-    width: 100%;
-    height: 38px;
-    gap: 7px;
-  }
-  .control a {
-    margin-left: auto;
-    font-size: 12px;
-  }
-  .count {
-    gap: 6px;
-    margin: 0 6px;
-    font-size: 11px;
-  }
-  .count i {
-    width: 34px;
-  }
-  .locale {
-    display: none;
-  }
-  .control button,
   .stage button {
     width: 38px;
     height: 38px;
-  }
-  .control svg {
-    width: 20px;
   }
   .quick,
   .quick:not(.trip) {
@@ -677,18 +535,6 @@ textarea {
   .why h2,
   .faq h2 {
     margin: 0;
-  }
-  .steps,
-  .steps:lang(en) {
-    background:
-      linear-gradient(#10111090, #101110c9),
-      url("/images/rear-sm.webp") 21% center/cover;
-  }
-  .steps .wrap:lang(en) {
-    padding-left: 0;
-  }
-  .steps p {
-    font-size: 16px;
   }
   .cta a {
     padding: 30px 0;
@@ -765,12 +611,6 @@ textarea {
   .field input {
     font-size: 13px;
   }
-  .count i {
-    width: 15px;
-  }
-  .control a {
-    font-size: 10px;
-  }
   .sectiontop h2 {
     font-size: 24px;
   }
@@ -783,35 +623,6 @@ textarea {
   }
   .logo {
     font-size: 13px;
-  }
-  .copy {
-    top: 14%;
-  }
-  .scene {
-    bottom: 16%;
-  }
-}
-@media (min-width: 480px) and (max-width: 740px) {
-  .hero {
-    height: 865px;
-  }
-  .copy h1 br {
-    display: none;
-  }
-  .copy h1 i {
-    margin-inline-start: 14px;
-  }
-  .copy h1:lang(ar) {
-    font-size: 9vw;
-  }
-  .copy h1:lang(en) {
-    font-size: 7.6vw;
-  }
-  .scene {
-    bottom: 10%;
-  }
-  .copy p {
-    max-width: 100%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -826,60 +637,8 @@ textarea {
     opacity: 1;
     translate: none;
   }
-  .scene,
   .card:hover img {
     transform: none;
-  }
-}
-
-.intro .scene {
-  mask-image: linear-gradient(black 72%, transparent);
-}
-.hero:not(.intro) .copy > * {
-  animation: enter 0.65s var(--ease) both;
-}
-.hero:not(.intro) .copy p {
-  animation-delay: 0.07s;
-}
-.hero:not(.intro) .copy .underline {
-  animation-delay: 0.13s;
-}
-.hero:not(.intro) + .quick {
-  animation: enter 0.55s var(--ease);
-}
-@media (min-width: 1151px) and (max-height: 790px) {
-  .hero {
-    height: clamp(610px, 50vw, 700px);
-  }
-  .scene {
-    bottom: 11%;
-  }
-  .control,
-  .locale {
-    bottom: 75px;
-  }
-  .copy h1:lang(ar) {
-    font-size: min(7.2vw, 94px);
-  }
-  .copy {
-    top: 48%;
-  }
-  .copy .underline {
-    margin-top: 16px;
-  }
-}
-@media (max-width: 740px) {
-  .intro .scene {
-    mask-image: linear-gradient(transparent, black 16%, black 80%, transparent);
-  }
-  .intro .shot {
-    background: #101110;
-  }
-  .curtain button {
-    bottom: 8%;
-  }
-  .curtain strong {
-    top: 30%;
   }
 }
 
@@ -903,29 +662,6 @@ textarea {
   .tabs button {
     min-height: 46px;
   }
-  .control a {
-    min-height: 42px;
-    display: flex;
-    align-items: center;
-  }
-}
-@media (min-width: 1151px) {
-  .hero {
-    min-height: 51.5vw;
-  }
-  .scene {
-    bottom: 10%;
-  }
-}
-@media (min-width: 1700px) {
-  .hero {
-    min-height: 54vw;
-  }
-}
-@media (max-width: 740px) {
-  .intro .shot {
-    background: #101110;
-  }
 }
 .stage.pano:has(img) {
   aspect-ratio: 2.9;
@@ -934,20 +670,114 @@ textarea {
 .stage img[src^="data:"] {
   object-fit: contain;
 }
-.hero.intro {
-  z-index: 6;
-}
-.intro .curtain {
-  animation-timing-function: ease-in-out;
-}
 .quick .field select {
   width: 100%;
 }
-@media (min-width: 741px) and (max-width: 860px) {
-  .control a {
-    font-size: 12px;
+.sequence {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4vw;
+}
+.sequence p {
+  display: grid;
+  gap: 16px;
+  font-size: clamp(17px, 1.45vw, 25px);
+  border-top: 1px solid #fff3;
+  padding-top: 28px;
+}
+.sequence span {
+  color: var(--gold);
+  font-size: 15px;
+  letter-spacing: 0.15em;
+}
+.credit {
+  display: inline-block;
+  text-decoration: underline;
+  color: #d4c6b2;
+  font-size: 13px;
+  margin-top: 12px;
+}
+.subtotal {
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+.cardfoot del {
+  display: block;
+}
+.cardfoot span {
+  min-height: 44px;
+}
+.cta a {
+  text-align: center;
+  line-height: 1.5;
+}
+@media (max-width: 740px) {
+  .sequence {
+    grid-template-columns: 1fr;
   }
-  .count {
-    margin: 0 4px;
+  .sequence p {
+    display: flex;
+    align-items: center;
+    padding-top: 18px;
+  }
+  .cta a {
+    font-size: 23px;
+    gap: 12px;
+  }
+  .check {
+    min-height: 44px;
+  }
+  .field {
+    min-height: 48px;
+  }
+  .heroActions button {
+    min-height: 50px;
+  }
+  .tabs {
+    scroll-padding: 12px;
+  }
+  .tools select {
+    max-width: 100%;
+  }
+  .stage button {
+    width: 44px;
+    height: 44px;
+  }
+  .mobileSum {
+    font-size: 13px;
+  }
+}
+@media (max-width: 360px) {
+  .copy h1:lang(ar) {
+    font-size: 10.2vw;
+  }
+  .heroActions {
+    gap: 10px;
+  }
+  .heroActions button {
+    font-size: 13px;
+  }
+  .heroActions .btn {
+    font-size: 13px;
+  }
+  .row button {
+    font-size: 11px;
+  }
+  .cta a {
+    font-size: 20px;
+  }
+}
+@media (min-width: 741px) and (max-width: 1100px) {
+  .heroActions button {
+    font-size: 13px;
+  }
+  .heroActions .btn {
+    font-size: 14px;
+  }
+  .heroActions {
+    gap: 10px;
+  }
+  .quick .btn {
+    font-size: 14px;
   }
 }

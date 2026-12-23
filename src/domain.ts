@@ -60,8 +60,13 @@ export const empty = {
   offers: false,
   sort: "",
 };
-export function filter(list: Vehicle[], f: typeof empty, ar = false) {
-  const cost = (v: Vehicle) => promo(v);
+export function filter(
+  list: Vehicle[],
+  f: typeof empty,
+  ar = false,
+  rate: (v: Vehicle) => number = promo,
+) {
+  const cost = rate;
   const res = list.filter(
     (v) =>
       !v.hidden &&
@@ -96,9 +101,14 @@ export function validFleet(x: unknown): x is Vehicle[] {
         v &&
         typeof v.id === "string" &&
         /^[a-z0-9-]+$/.test(v.id) &&
+        v.id.length <= 80 &&
         x.findIndex((w) => w.id === v.id) === i &&
         [v.name, v.ar].every(
-          (n) => typeof n === "string" && n.trim() && n.length <= 60,
+          (n) =>
+            typeof n === "string" &&
+            n.trim() &&
+            n.length <= 60 &&
+            !/[\p{Cc}\u202a-\u202e\u2066-\u2069]/u.test(n),
         ) &&
         int(v.year, 1990, 2035) &&
         int(v.cat, 0, 6) &&
@@ -116,6 +126,7 @@ export function validFleet(x: unknown): x is Vehicle[] {
         v.photos.every(
           (p: unknown) =>
             typeof p === "string" &&
+            p.length < 3000000 &&
             (original.some((c) => c.photos.includes(p)) ||
               /^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(p)),
         ),

@@ -18,6 +18,10 @@ async function optimize(file: File) {
   )
     throw Error();
   const image = await createImageBitmap(file);
+  if (image.width * image.height > 24000000) {
+    image.close();
+    throw Error();
+  }
   const scale = Math.min(1, 1200 / Math.max(image.width, image.height));
   const canvas = document.createElement("canvas");
   canvas.width = image.width * scale;
@@ -188,6 +192,7 @@ export default function Admin() {
             <button
               type="button"
               className="close"
+              aria-label={t(...copybook.close)}
               disabled={busy}
               onClick={() => {
                 dialog.current?.close();

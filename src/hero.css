@@ -1,0 +1,265 @@
+.hero {
+  --advance: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #080807;
+  color: var(--ivory);
+  height: clamp(645px, max(48vw, 84svh), 1050px);
+}
+.studio {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      #070705a8,
+      transparent 31%,
+      transparent 72%,
+      #070707d1
+    ),
+    url("/studio/hall.webp") no-repeat center/100% 100%;
+  z-index: -2;
+  transform: scale(calc(1 + var(--advance) * 0.032));
+  transform-origin: 30% 62%;
+}
+.motor {
+  position: absolute;
+  left: -3.3%;
+  width: 66%;
+  aspect-ratio: 2;
+  top: 53%;
+  transform: translateY(calc(-50% + var(--advance) * 31%));
+  z-index: -1;
+  pointer-events: none;
+}
+.motor img,
+.motor canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.motor canvas {
+  opacity: 0;
+}
+.motor canvas[data-ready] {
+  opacity: 1;
+}
+.motor:has(canvas[data-ready]) img {
+  visibility: hidden;
+}
+.heroLayout {
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  direction: ltr;
+  justify-content: flex-end;
+}
+.copy {
+  width: 41%;
+  padding-top: 2%;
+  animation: enter 0.65s var(--ease);
+}
+.copy:lang(ar) {
+  direction: rtl;
+}
+.copy .kicker {
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.copy h1 {
+  font-size: clamp(44px, 4.65vw, 88px);
+  letter-spacing: -0.05em;
+  line-height: 1.09;
+  font-weight: 700;
+}
+.copy h1:lang(ar) {
+  font-size: clamp(42px, 4.4vw, 88px);
+  line-height: 1.38;
+  letter-spacing: -0.022em;
+  font-weight: 750;
+}
+.copy strong {
+  color: var(--gold);
+  font-weight: inherit;
+}
+.copy p {
+  font-size: clamp(16px, 1.25vw, 23px);
+  margin: 20px 0 32px;
+  color: #e1dfda;
+  line-height: 1.85;
+  max-width: 26em;
+  text-wrap: balance;
+}
+.heroActions {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.25vw, 42px);
+}
+.heroActions button {
+  min-height: 50px;
+  gap: 9px;
+}
+.heroActions button:hover {
+  color: var(--gold);
+}
+.heroActions .btn {
+  gap: 23px;
+}
+.heroActions .btn:hover .direction {
+  translate: 4px;
+}
+.heroActions .btn:lang(ar):hover .direction {
+  translate: -4px;
+}
+.heroActions svg {
+  transition: translate 0.3s;
+}
+@media (min-width: 1700px) {
+  .hero {
+    min-height: 46vw;
+  }
+}
+@media (max-width: 1100px) {
+  .copy {
+    width: 41%;
+  }
+  .heroActions .btn {
+    gap: 10px;
+    padding: 11px 16px;
+  }
+  .heroActions > * {
+    font-size: 14px;
+  }
+  .copy h1:lang(ar) {
+    font-size: 4.6vw;
+  }
+}
+@media (min-width: 741px) and (max-width: 980px) {
+  .hero {
+    height: 610px;
+  }
+  .copy {
+    width: 44%;
+    padding-top: 0;
+  }
+  .heroActions {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .heroActions button {
+    gap: 6px;
+  }
+  .heroActions .btn {
+    padding: 10px 12px;
+    min-height: 49px;
+  }
+  .motor {
+    width: 62%;
+    left: -4%;
+  }
+  .copy h1 {
+    font-size: 4.6vw;
+  }
+  .copy p {
+    font-size: 15px;
+    margin: 12px 0 18px;
+  }
+  .studio {
+    background-position: 30% center;
+    background-size: 100% 100%;
+  }
+  .heroActions button svg {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .hero {
+    height: calc(438px + 55vw);
+    min-height: 0;
+    background: #0b0b0a;
+  }
+  .studio {
+    inset: auto 0 0;
+    height: calc(78vw + 36px);
+    background:
+      linear-gradient(
+        #101110 0%,
+        #1011109c 32%,
+        transparent 60%,
+        #080706aa 100%
+      ),
+      url("/studio/hall-sm.webp") 12% center/cover;
+  }
+  .heroLayout {
+    align-items: flex-start;
+  }
+  .copy {
+    padding: 98px 0 0;
+    width: 100%;
+  }
+  .copy .kicker {
+    font-size: 14px;
+    margin-bottom: 9px;
+  }
+  .copy h1,
+  .copy h1:lang(ar) {
+    font-size: clamp(38px, 10.5vw, 54px);
+    line-height: 1.28;
+  }
+  .copy p {
+    font-size: 16px;
+    line-height: 1.75;
+    margin: 12px 0 20px;
+  }
+  .heroActions {
+    gap: 22px;
+  }
+  .heroActions .btn {
+    font-size: 15px;
+    padding-inline: 18px;
+    min-height: 50px;
+  }
+  .motor {
+    width: 114%;
+    left: -10%;
+    top: auto;
+    bottom: 56px;
+    transform: none;
+  }
+  .heroActions button {
+    font-size: 15px;
+  }
+}
+@media (max-width: 380px) {
+  .heroActions {
+    gap: 14px;
+  }
+  .heroActions button svg {
+    display: none;
+  }
+  .heroActions .btn {
+    font-size: 14px;
+    padding-inline: 12px;
+  }
+  .copy p {
+    font-size: 15px;
+  }
+  .heroActions button {
+    font-size: 14px;
+  }
+}
+@media (min-width: 530px) and (max-width: 740px) {
+  .hero {
+    height: calc(444px + 54vw);
+  }
+  .copy p {
+    max-width: none;
+  }
+  .motor {
+    width: 106%;
+    left: -6%;
+  }
+}

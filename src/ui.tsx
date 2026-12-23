@@ -19,7 +19,7 @@ import {
   deals,
   type Vehicle,
 } from "./config";
-import { add, today, duration, promo } from "./domain";
+import { add, today, duration, promo, qualifies } from "./domain";
 import { useSite, photo } from "./state";
 export function Arrow() {
   return <ArrowRight className="direction" size={20} />;
@@ -194,13 +194,24 @@ export function Status({ v }: { v: Vehicle }) {
     </small>
   );
 }
-export function Card({ v, deal = false }: { v: Vehicle; deal?: boolean }) {
-  const { name, t, pick, terms, money } = useSite();
+export function Card({
+  v,
+  deal = false,
+  dated = false,
+}: {
+  v: Vehicle;
+  deal?: boolean;
+  dated?: boolean;
+}) {
+  const { name, t, pick, terms, money, trip, period } = useSite();
+  const n = duration(trip.start, trip.end);
+  const applies = !!v.offer && (!dated || qualifies(v, trip.start, n));
+  const rate = applies ? promo(v) : v.price;
   return (
     <Link className="card" to={"/vehicle/" + v.id}>
       <div className="carpic">
         <Image id={v.photos[0]} alt={name(v)} />
-        {!!v.offer && (
+        {applies && (
           <b className="badge">
             {t(...copybook.save)}
             {v.discount}%
@@ -215,11 +226,21 @@ export function Card({ v, deal = false }: { v: Vehicle; deal?: boolean }) {
       </div>
       <h3>{name(v)}</h3>
       {deal ? <strong>{pick(deals[v.offer])}</strong> : <Specs v={v} />}
-      {v.offer > 0 && <p className="condition">{terms(v)}</p>}
+      {v.offer > 0 && (
+        <p className="condition">
+          {!applies ? t("خصم ", "Save ") + v.discount + "% · " : ""}
+          {terms(v)}
+        </p>
+      )}
+      {dated && !!n && (
+        <p className="subtotal">
+          {period(n)} · {money(n * rate)}
+        </p>
+      )}
       <div className="cardfoot">
         <div>
-          {v.offer > 0 && <del>{money(v.price)}</del>} <b>{money(promo(v))}</b>{" "}
-          / {t(...copybook.day)}
+          {applies && <del>{money(v.price)}</del>} <b>{money(rate)}</b> /{" "}
+          {t(...copybook.day)}
         </div>
         <span>
           {t(...copybook.viewCar)} <Arrow />
@@ -231,14 +252,16 @@ export function Card({ v, deal = false }: { v: Vehicle; deal?: boolean }) {
 export function Grid({
   list,
   deal = false,
+  dated = false,
 }: {
   list: Vehicle[];
   deal?: boolean;
+  dated?: boolean;
 }) {
   return (
     <div className="grid">
       {list.map((v) => (
-        <Card key={v.id} v={v} deal={deal} />
+        <Card key={v.id} v={v} deal={deal} dated={dated} />
       ))}
     </div>
   );

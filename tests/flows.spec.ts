@@ -14,8 +14,10 @@ test("Arabic first, offers, home sections, search and filtering", async ({
   page: p,
 }) => {
   await expect(p.locator("html")).toHaveAttribute("dir", "rtl");
-  await p.locator(".control button").last().click();
-  await expect(p.locator(".control a")).toHaveText("Porsche 911");
+  await expect(p.locator(".motor img")).toBeVisible();
+  await expect(p.locator(".motor canvas[data-ready]")).toHaveCount(0);
+  await p.locator(".heroActions button").click();
+  await expect(p.locator("#dates select")).toBeFocused();
   await p.locator(".lang").click();
   await p.reload();
   await expect(p.locator("html")).toHaveAttribute("dir", "ltr");
@@ -78,7 +80,10 @@ test("local dashboard add, change, visibility, delete and restore", async ({
   await row.getByText("Edit").click();
   await p.locator("dialog").getByLabel("Daily JOD").fill("301");
   await p.locator("dialog").getByLabel("Offer").selectOption("2");
-  await p.locator("dialog").getByLabel("Discount").fill("25");
+  await p
+    .locator("dialog")
+    .getByRole("spinbutton", { name: "Discount %" })
+    .fill("25");
   await p.locator("dialog .btn").click();
   await p.reload();
   await expect(row).toContainText("301 JOD");
@@ -106,7 +111,7 @@ test("local dashboard add, change, visibility, delete and restore", async ({
 test("responsive layout, touch navigation, direct links, both languages", async ({
   page: p,
 }) => {
-  for (const w of [320, 390, 768, 1024, 1440, 1920]) {
+  for (const w of [320, 360, 390, 430, 768, 1024, 1440, 1920]) {
     await p.setViewportSize({ width: w, height: w < 500 ? 800 : 960 });
     for (const path of ["", "fleet", "offers", "vehicle/g-class", "admin"]) {
       await p.goto("./#/" + path);

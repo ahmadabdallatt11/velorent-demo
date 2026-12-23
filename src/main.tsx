@@ -101,6 +101,9 @@ function Footer() {
           <span>{t(...copybook.ammanJordan)}</span>
         </div>
         <Note />
+        <a className="credit" href={base + "licenses/showroom.txt"}>
+          {t("حقوق النموذج ثلاثي الأبعاد", "3D model credits")}
+        </a>
       </div>
     </footer>
   );
@@ -168,7 +171,29 @@ function App() {
       brand.name +
       " — " +
       (ar ? "تأجير السيارات في الأردن" : "Car rental in Jordan");
-  }, [ar]);
+    const item = cars.find(
+      (v) => loc.pathname === "/vehicle/" + v.id && !v.hidden,
+    );
+    const titles: Record<string, string[]> = {
+      "/fleet": ["السيارات والأسعار", "Cars and rates"],
+      "/offers": ["عروض الإيجار", "Rental offers"],
+      "/admin": ["لوحة تجريبية", "Demo dashboard"],
+    };
+    const title = item
+      ? ar
+        ? item.ar
+        : item.name
+      : titles[loc.pathname]?.[ar ? 0 : 1];
+    if (title) document.title = title + " | " + brand.name;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute(
+        "content",
+        ar
+          ? "قارن أسعار تأجير السيارات في الأردن بالدينار، وراجع المواصفات واحتسب تكلفة الإيجار. نسخة تجريبية من ڤيلورنت."
+          : "Compare rental rates in Jordan, review car specifications and calculate an estimate in JOD. VELORENT demo.",
+      );
+  }, [ar, loc.pathname, cars]);
   useLayoutEffect(() => {
     if (loc.hash) {
       requestAnimationFrame(() =>

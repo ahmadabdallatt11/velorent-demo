@@ -4,18 +4,23 @@ import { useSearchParams } from "react-router-dom";
 import { SlidersHorizontal, Search, RotateCcw } from "lucide-react";
 import { useSite } from "./state";
 import { categories, gears, fuels } from "./config";
-import { filter, empty } from "./domain";
+import { duration, qualifies, promo, filter, empty } from "./domain";
 import { Grid, Heading, Fields } from "./ui";
 export default function Fleet({ offers = false }: { offers?: boolean }) {
-  const { cars, t, ar, pick } = useSite();
+  const { cars, t, ar, pick, trip } = useSite();
   const [params] = useSearchParams();
   const [f, set] = useState({
     ...empty,
-    cat: params.get("cat") || "",
-    available: params.get("available") || "",
+    cat: /^[0-6]$/.test(params.get("cat") || "") ? params.get("cat")! : "",
+    available: /^[01]$/.test(params.get("available") || "")
+      ? params.get("available")!
+      : "",
   });
   const [open, toggle] = useState(false);
-  const list = filter(cars, { ...f, offers: offers || f.offers }, ar);
+  const n = duration(trip.start, trip.end);
+  const list = filter(cars, { ...f, offers: offers || f.offers }, ar, (v) =>
+    offers || qualifies(v, trip.start, n) ? promo(v) : v.price,
+  );
   const reset = () => set(empty);
   function select(
     k: "cat" | "gear" | "fuel" | "available" | "seats",
@@ -122,7 +127,13 @@ export default function Fleet({ offers = false }: { offers?: boolean }) {
           <div className="results">
             <span aria-live="polite">
               {t(...copybook.results)} ({list.length}) ·{" "}
-              {t(...copybook.pricesIncludeConditionalOffersWhereShown)}
+              {n ? (
+                t(...copybook.pricesIncludeConditionalOffersWhereShown)
+              ) : (
+                <strong role="alert">
+                  {t(...copybook.choosePickupTodayOrLaterFollowed)}
+                </strong>
+              )}
             </span>
             <button onClick={reset}>
               <RotateCcw size={15} />
@@ -132,7 +143,12 @@ export default function Fleet({ offers = false }: { offers?: boolean }) {
         </>
       )}
       {list.length ? (
-        <Grid key={JSON.stringify(f)} list={list} deal={offers} />
+        <Grid
+          key={JSON.stringify(f)}
+          list={list}
+          deal={offers}
+          dated={!offers}
+        />
       ) : (
         <div className="empty">
           <Search size={36} />

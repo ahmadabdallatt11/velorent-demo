@@ -32,12 +32,12 @@ export const gears = [
 ];
 export const deals = [
   ["بدون عرض", "No offer"],
-  ["عطلة نهاية الأسبوع", "Weekend escape"],
-  ["أسبوع على الطريق", "Weekly escape"],
+  ["عرض نهاية الأسبوع", "Weekend rate"],
+  ["خصم الإيجار الأسبوعي", "Weekly discount"],
   ["باقة شهرية", "Monthly package"],
-  ["سعر ترويجي موسمي", "Seasonal rate"],
-  ["توفير اقتصادي", "Economy special"],
-  ["دفع رباعي فاخر", "Premium SUV"],
+  ["عرض آذار ونيسان", "Seasonal rate"],
+  ["عرض السيارات الاقتصادية", "Economy special"],
+  ["عرض الدفع الرباعي الفاخر", "Premium SUV"],
 ];
 export const minimum = [1, 2, 7, 30, 3, 3, 4];
 export const labels = [
