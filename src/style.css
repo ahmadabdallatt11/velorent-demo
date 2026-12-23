@@ -511,7 +511,7 @@ nav .active:after {
   z-index: 10;
   display: grid;
   place-items: center;
-  background: #000;
+  background: transparent;
   animation: curtain 1.75s both;
   pointer-events: auto;
 }
@@ -531,6 +531,9 @@ nav .active:after {
 }
 .intro .heroBody {
   visibility: hidden;
+}
+.hero.intro {
+  background: #060606;
 }
 .intro .shot {
   z-index: 6;
@@ -565,13 +568,13 @@ body:has(.intro) .rise {
 }
 @keyframes wake {
   0% {
-    filter: brightness(0.025);
+    opacity: 0.025;
   }
   48% {
-    filter: brightness(0.23);
+    opacity: 0.23;
   }
   100% {
-    filter: none;
+    opacity: 1;
   }
 }
 @keyframes lamp {
@@ -586,11 +589,11 @@ body:has(.intro) .rise {
 }
 @keyframes curtain {
   0% {
-    background: #000;
+    background: transparent;
   }
   40%,
   70% {
-    background: #0003;
+    opacity: 1;
   }
   100% {
     background: transparent;
@@ -947,6 +950,8 @@ footer .note {
   animation: enter 0.5s var(--ease);
 }
 .rise {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
   opacity: 0;
   translate: 0 24px;
   transition: 0.7s var(--ease);

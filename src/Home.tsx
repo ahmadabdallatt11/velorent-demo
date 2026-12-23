@@ -65,12 +65,16 @@ function Hero() {
     const el = hero.current!;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
+    let previous = 0;
     function update() {
       frame = 0;
       const p = motion.matches
         ? 0
         : Math.min(1, Math.max(0, window.scrollY / el.offsetHeight));
-      el.style.setProperty("--scroll", String(p));
+      if (previous !== p) {
+        previous = p;
+        el.style.setProperty("--scroll", String(p));
+      }
     }
     function scroll() {
       if (!frame) frame = requestAnimationFrame(update);
@@ -80,7 +84,7 @@ function Hero() {
       el.style.setProperty("--x", (e.clientX / innerWidth - 0.5) * 14 + "px");
       el.style.setProperty("--y", (e.clientY / innerHeight - 0.5) * 10 + "px");
     }
-    scroll();
+    if (window.scrollY) scroll();
     window.addEventListener("scroll", scroll, { passive: true });
     el.addEventListener("pointermove", move);
     motion.addEventListener("change", scroll);
@@ -104,6 +108,7 @@ function Hero() {
                   height="860"
                   src={photo("rear", innerWidth < 750)}
                   loading="lazy"
+                  fetchPriority="low"
                   alt=""
                 />
               </div>

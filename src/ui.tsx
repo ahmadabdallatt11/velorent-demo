@@ -69,7 +69,7 @@ export function Image({
           : "(max-width:680px) 95vw, (max-width:1024px) 46vw, 30vw"
       }
       loading={hero || big ? "eager" : "lazy"}
-      fetchPriority={hero ? "high" : "auto"}
+      fetchPriority={hero ? "high" : big ? "auto" : "low"}
       onError={() => set(id)}
     />
   );
